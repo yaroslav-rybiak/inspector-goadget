@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security concerns privately through GitHub's vulnerability reporting for
-this repository: https://github.com/yaroslav-rybiak/inspector-goadget/security/advisories/new.
+this repository: https://github.com/GovAlta-EMU/inspector-goadget/security/advisories/new.
 Do not open a public issue. You should hear back within a week.
 
 ## What the package does and does not do

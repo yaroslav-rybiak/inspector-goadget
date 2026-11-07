@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The repository now lives at https://github.com/GovAlta-EMU/inspector-goadget. Package
+  metadata and the security policy point there.
+
 ## 2.5.0 - 2026-11-06
 
 Completes coverage of the interactive components on design.alberta.ca.

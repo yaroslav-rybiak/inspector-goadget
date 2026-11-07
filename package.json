@@ -10,13 +10,13 @@
     "shadow dom",
     "testing"
   ],
-  "homepage": "https://github.com/yaroslav-rybiak/inspector-goadget#readme",
+  "homepage": "https://github.com/GovAlta-EMU/inspector-goadget#readme",
   "bugs": {
-    "url": "https://github.com/yaroslav-rybiak/inspector-goadget/issues"
+    "url": "https://github.com/GovAlta-EMU/inspector-goadget/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yaroslav-rybiak/inspector-goadget.git"
+    "url": "git+https://github.com/GovAlta-EMU/inspector-goadget.git"
   },
   "license": "Apache-2.0",
   "author": "Yaroslav Rybiak",
