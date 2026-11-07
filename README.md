@@ -8,7 +8,7 @@ line instead of chaining `.shadow().find(...)` by hand.
 
 | | |
 | ------------------------- | ---------------------------------------------------------------------- |
-| `@abgov/web-components`   | 2.5 up to but not including 4; the suite runs against 2.5.0 and 3.2.0 in CI. Declared as an optional peer dependency. |
+| `@abgov/web-components`   | 2.5 through 3.x, declared as an optional peer dependency; the suite runs against 2.5.0 and 3.2.0 in CI. |
 | `cypress`                 | 13 or newer, developed and tested on 16. |
 
 Applications built on `@abgov/angular-components` or `@abgov/react-components` render the
