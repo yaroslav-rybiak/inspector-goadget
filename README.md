@@ -39,6 +39,10 @@ Most components have two kinds of helper:
   `textarea`, `button` or combobox inside the shadow DOM, or the host element for
   composite components.
 
+Wrappers and display-only components such as `goa-form-item`, `goa-callout`, `goa-badge` and
+the progress bars have only a locator: there is nothing to do to them, and the actions belong
+to the controls inside or next to them.
+
 ### Finding a component
 
 The first argument of every helper is a **locator**. A plain string means the component's
