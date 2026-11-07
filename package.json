@@ -36,7 +36,13 @@
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
-    "cypress": ">=13"
+    "cypress": ">=13",
+    "@abgov/web-components": ">=2.5 <4"
+  },
+  "peerDependenciesMeta": {
+    "@abgov/web-components": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@abgov/web-components": "3.2.0",

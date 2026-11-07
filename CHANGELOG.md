@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- Optional peer dependency on `@abgov/web-components` (`>=2.5 <4`). Nothing is installed on
+  your behalf, but npm refuses to install alongside a version outside the tested range.
+
 ### Changed
 
 - The repository now lives at https://github.com/GovAlta-EMU/inspector-goadget. Package
