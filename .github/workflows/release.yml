@@ -30,13 +30,13 @@ jobs:
       matrix:
         web-components: ["3", "2"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: cypress-io/github-action@v6
+      - uses: cypress-io/github-action@v7
         with:
           command: npm test
         env:
@@ -49,10 +49,10 @@ jobs:
       contents: read
       id-token: write # lets npm verify this workflow's identity (trusted publishing)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -73,7 +73,7 @@ jobs:
       - name: Show the identity presented to npmjs.com
         # Decodes the OIDC token's public claims so a "permission denied" from the
         # registry can be compared with the Trusted Publisher entry on npmjs.com.
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const token = await core.getIDToken("npm:registry.npmjs.org");
