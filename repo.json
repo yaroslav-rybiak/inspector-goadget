@@ -1,40 +1,36 @@
 {
   "$schema": "https://raw.githubusercontent.com/GovAlta/governance/main/schema/repo.schema.json",
-  "schema_version": "2.0.0",
+  "schema_version": "2.0.1",
   "repo": {
+    "code_classification": "public",
     "name": "inspector-goadget",
     "description": "A Cypress library for automating UI tests on Alberta Design System (goa-*) web components.",
     "ministry": "TI",
     "system": "DEED",
     "app_id": "XX999",
     "component": "library",
-    "code_classification": "public",
-    "tech_stack": ["TypeScript", "Cypress"],
-    "infrastructure": ["GitHub", "npm"],
+    "tech_stack": [
+      "TypeScript",
+      "Cypress"
+    ],
+    "infrastructure": [
+      "GitHub",
+      "npm"
+    ],
     "status": "active"
   },
-  "team": {
-    "product_owner": "yaroslav.rybiak@gov.ab.ca",
-    "service_owner": "yaroslav.rybiak@gov.ab.ca",
-    "tech_lead": "yaroslav.rybiak@gov.ab.ca"
-  },
   "governance": {
-    "criticality": "Necessary",
-    "environment": "production",
-    "innersource": true
-  },
-  "compliance": {
-    "data_classification": "public",
-    "privacy_impact_assessed": false,
-    "security_reviewed": false,
-    "last_security_review": null
-  },
-  "records": {
-    "records_class": "active"
-  },
-  "ai": {
-    "agent_enabled": false
+    "innersource": false,
+    "environment": "test",
+    "criticality": "Necessary"
   },
   "license": "Apache-2.0",
+  "team": {
+    "product_owner": "yaroslav.rybiak@gov.ab.ca",
+    "tech_lead": "yaroslav.rybiak@gov.ab.ca"
+  },
+  "compliance": {
+    "data_classification": "public"
+  },
   "last_updated": "2026-11-09"
 }
