@@ -1,28 +1,21 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "weekly"
     groups:
-      production-dependencies:
-        dependency-type: 'production'
       development-dependencies:
-        dependency-type: 'development'
+        dependency-type: "development"
     cooldown:
       default-days: 3
-      exclude:
-        - 'critical-package'
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+    ignore:
+      # Alias pinned to @abgov/web-components 2.5.0 on purpose: the suite runs against the
+      # 2.x bundle alongside 3.x. Bumping it would make the 2.x job test 3.x.
+      - dependency-name: "abgov-web-components-2"
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'weekly'
-    groups:
-      production-dependencies:
-        dependency-type: 'production'
-      development-dependencies:
-        dependency-type: 'development'
+      interval: "weekly"
     cooldown:
       default-days: 3
-      exclude:
-        - 'critical-package'
