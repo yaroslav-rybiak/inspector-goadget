@@ -13,6 +13,9 @@ updates:
       # Alias pinned to @abgov/web-components 2.5.0 on purpose: the suite runs against the
       # 2.x bundle alongside 3.x. Bumping it would make the 2.x job test 3.x.
       - dependency-name: "abgov-web-components-2"
+      # Node type definitions follow the Node major that CI runs on (see ci.yml).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
