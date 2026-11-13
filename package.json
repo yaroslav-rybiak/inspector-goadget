@@ -18,7 +18,7 @@
     "type": "git",
     "url": "git+https://github.com/GovAlta-EMU/inspector-goadget.git"
   },
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Yaroslav Rybiak",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -26,13 +26,14 @@
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE.md"
   ],
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json --noEmit",
     "test": "node scripts/cypress.mjs run --browser chrome",
     "test:open": "node scripts/cypress.mjs open --e2e --browser chrome",
+    "sbom": "npm sbom --package-lock-only --sbom-format cyclonedx --sbom-type library",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {

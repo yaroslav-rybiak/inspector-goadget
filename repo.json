@@ -24,7 +24,7 @@
     "environment": "test",
     "criticality": "Necessary"
   },
-  "license": "Apache-2.0",
+  "license": "MIT",
   "team": {
     "product_owner": "yaroslav.rybiak@gov.ab.ca",
     "tech_lead": "yaroslav.rybiak@gov.ab.ca"
@@ -32,5 +32,5 @@
   "compliance": {
     "data_classification": "public"
   },
-  "last_updated": "2026-11-09"
+  "last_updated": "2026-11-13"
 }

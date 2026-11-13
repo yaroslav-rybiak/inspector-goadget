@@ -15,6 +15,8 @@
 
 ### Changed
 
+- The license is now MIT, the Government of Alberta's default for open-source code, and
+  the license file is `LICENSE.md`. Versions up to 2.5.0 remain under Apache-2.0.
 - The repository now lives at https://github.com/GovAlta-EMU/inspector-goadget. Package
   metadata and the security policy point there.
 

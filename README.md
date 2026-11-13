@@ -244,11 +244,28 @@ children before inserting the element, so this only shows up in hand-written pag
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
+## Building and testing
+
+```sh
+npm install
+npm run build   # compiles src/ to dist/
+npm test        # runs the Cypress suite against local fixture pages
+```
+
 ## Contributing
 
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for how the library is
-built and tested. Security concerns go through [SECURITY.md](SECURITY.md).
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions and
+the full test instructions. Security concerns go through [SECURITY.md](SECURITY.md).
+
+## Support and contact
+
+Report bugs and requests in the repository's issue tracker, or write to the maintainer,
+Yaroslav Rybiak, at yaroslav.rybiak@gov.ab.ca.
+
+This repository is provided as is. There is no guarantee that it will be maintained or
+supported, consistent with the MIT License.
 
 ## License
 
-Apache-2.0
+[MIT](LICENSE.md), copyright Government of Alberta. Versions up to 2.5.0 were published
+under Apache-2.0.

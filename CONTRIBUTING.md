@@ -17,7 +17,9 @@ npm run typecheck
 ```
 
 CI runs the suite against both bundles on every push, and a change is only done when both
-are green. The npm scripts go through `scripts/cypress.mjs`, which strips
+are green. It also generates a software bill of materials (CycloneDX) from
+`package-lock.json` and keeps it as the `sbom` artifact of the run; `npm run sbom` prints
+the same document locally. The npm scripts go through `scripts/cypress.mjs`, which strips
 `ELECTRON_RUN_AS_NODE` so Cypress also starts from a VS Code terminal.
 
 ## Conventions
