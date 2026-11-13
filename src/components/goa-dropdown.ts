@@ -1,4 +1,4 @@
-import { clickShadowControl } from "../internal/actions";
+import { clickListOption, clickShadowControl } from "../internal/actions";
 import { goaOpen } from "../internal/attributes";
 import { findGoaHosts, Locator, requireOneGoaHost, TextMatch } from "../internal/locate";
 import { normalizeText } from "../internal/text";
@@ -47,11 +47,9 @@ export function selectGoaDropdown(locator: Locator, optionText: TextMatch, optio
   } else {
     getGoaDropdown(locator).click();
   }
-  host(locator)
-    .shadow()
-    .find('goa-popover ul[role="listbox"]')
-    .contains('li[role="option"]', optionText)
-    .click();
+  clickListOption(() =>
+    host(locator).shadow().find('goa-popover ul[role="listbox"]').contains('li[role="option"]', optionText)
+  );
 }
 
 /**

@@ -1,4 +1,4 @@
-import { clickShadowControl } from "../internal/actions";
+import { clickListOption, clickShadowControl } from "../internal/actions";
 import { findGoaHosts, Locator, requireOneGoaHost } from "../internal/locate";
 
 /**
@@ -27,7 +27,7 @@ export function selectGoaPagination(page: number | "next" | "previous", locator?
     const dropdown = () =>
       getGoaPagination(locator).shadow().find('[data-testid="page-selector"] goa-dropdown').shadow();
     dropdown().find('input[role="combobox"]').click();
-    dropdown().find(`ul[role="listbox"] li[role="option"][data-value="${page}"]`).click();
+    clickListOption(() => dropdown().find(`ul[role="listbox"] li[role="option"][data-value="${page}"]`));
     return;
   }
   const text = page === "next" ? "Next" : "Previous";

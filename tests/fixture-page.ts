@@ -16,3 +16,25 @@ export function visitFixturePage(page: FixturePage): void {
 
 /** `it` for behaviour that only exists in web-components 3.x (for example the label slot). */
 export const itOn3 = webComponentsMajor() === "3" ? it : it.skip;
+
+/**
+ * Makes the browser's hit test miss every dropdown option: `document.elementFromPoint`
+ * answers null whenever the point is on an `li[role="option"]`. Cypress then refuses a
+ * normal click with "the center of this element is hidden from view", which is how a
+ * visible option intermittently failed in a consuming application.
+ */
+export function breakHitTestOnDropdownOptions(): void {
+  cy.document({ log: false }).then((doc) => {
+    const elementFromPoint = doc.elementFromPoint.bind(doc);
+    cy.stub(doc, "elementFromPoint").callsFake((x: number, y: number) => {
+      const top = elementFromPoint(x, y);
+      let deepest = top;
+      while (deepest?.shadowRoot) {
+        const inner = deepest.shadowRoot.elementFromPoint(x, y);
+        if (!inner || inner === deepest) break;
+        deepest = inner;
+      }
+      return deepest?.closest('li[role="option"]') ? null : top;
+    });
+  });
+}

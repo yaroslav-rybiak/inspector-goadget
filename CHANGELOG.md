@@ -7,6 +7,12 @@
 - Optional peer dependency on `@abgov/web-components` (`>=2.5 <4`). Nothing is installed on
   your behalf, but npm refuses to install alongside a version outside the tested range.
 
+### Fixed
+
+- `selectGoaDropdown` and `selectGoaPagination(n)` no longer fail intermittently with "the
+  center of this element is hidden from view" on an option that is on screen. The option
+  is checked for visibility and then clicked with force, like other shadow controls.
+
 ### Changed
 
 - The repository now lives at https://github.com/GovAlta-EMU/inspector-goadget. Package

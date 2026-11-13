@@ -14,6 +14,26 @@ export function clickShadowControl<T extends HTMLElement>(
 }
 
 /**
+ * Clicks an option in the list of an open goa-dropdown.
+ *
+ * The list is rendered in a popover inside nested shadow roots, and the browser's hit
+ * test at the option's centre does not always resolve to the option even though it is
+ * on screen, so a normal click intermittently fails with "the center of this element is
+ * hidden from view". Bring the option into the list's scrolled area, check that it is
+ * visible, then click with force.
+ *
+ * @param option - Builds the chain that finds the option; called twice.
+ */
+export function clickListOption<T extends HTMLElement>(option: () => Cypress.Chainable<JQuery<T>>): void {
+  option().then(($option) => {
+    // A forced click does not scroll, and an option outside the list's scrolled area
+    // does not count as visible.
+    $option[0].scrollIntoView({ block: "nearest" });
+  });
+  clickShadowControl(option());
+}
+
+/**
  * Checks or unchecks a native checkbox or radio inside a shadow root.
  *
  * GoA renders these inputs with opacity 0 behind a drawn control, so Cypress's

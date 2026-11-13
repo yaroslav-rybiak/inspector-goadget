@@ -1,5 +1,5 @@
 import { getGoaPagination, selectGoaPagination } from "../src/components/goa-pagination";
-import { visitFixturePage } from "./fixture-page";
+import { breakHitTestOnDropdownOptions, visitFixturePage } from "./fixture-page";
 
 describe("goa-pagination", () => {
   beforeEach(() => visitFixturePage("widgets"));
@@ -11,6 +11,12 @@ describe("goa-pagination", () => {
   });
 
   it("selectGoaPagination(n) picks a page from the page dropdown", () => {
+    selectGoaPagination(7);
+    cy.get('[data-testid="events"]').should("contain.text", 'pager:_change:{"page":7}');
+  });
+
+  it("selectGoaPagination(n) picks a page the browser's hit test does not resolve to", () => {
+    breakHitTestOnDropdownOptions();
     selectGoaPagination(7);
     cy.get('[data-testid="events"]').should("contain.text", 'pager:_change:{"page":7}');
   });

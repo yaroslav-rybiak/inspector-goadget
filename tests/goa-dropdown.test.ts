@@ -1,6 +1,6 @@
 import { getGoaDropdown, getGoaDropdownOptions, selectGoaDropdown } from "../src/components/goa-dropdown";
 import { goaOpen } from "../src/internal/attributes";
-import { visitFixturePage } from "./fixture-page";
+import { breakHitTestOnDropdownOptions, visitFixturePage } from "./fixture-page";
 
 describe("goa-dropdown", () => {
   beforeEach(() => {
@@ -13,6 +13,13 @@ describe("goa-dropdown", () => {
       getGoaDropdown("Basic dropdown").should("have.value", optionText);
       cy.get('[data-testid="colour-value"]').should("have.text", optionText.toLowerCase());
     });
+  });
+
+  it("selectGoaDropdown selects a visible option the browser's hit test does not resolve to", () => {
+    breakHitTestOnDropdownOptions();
+    selectGoaDropdown("Basic dropdown", "Green");
+    getGoaDropdown("Basic dropdown").should("have.value", "Green");
+    cy.get('[data-testid="colour-value"]').should("have.text", "green");
   });
 
   it("getGoaDropdownOptions lists the options in display order and leaves the field closed", () => {
