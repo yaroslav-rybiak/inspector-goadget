@@ -2,7 +2,7 @@
 #
 # Runs when a version tag is pushed (v2.3.0) or on demand with a tag name. Staging
 # needs no npm token: npmjs.com trusts this repository's workflow after a one-time
-# "Trusted Publisher" entry in the package settings (owner GovAlta-EMU, repository
+# "Trusted Publisher" entry in the package settings (owner yaroslav-rybiak, repository
 # inspector-goadget, workflow release.yml). The staged version becomes public only
 # after a maintainer approves it on npmjs.com or with `npm stage approve`, which
 # needs interactive two-factor authentication and therefore cannot happen in CI. npm
